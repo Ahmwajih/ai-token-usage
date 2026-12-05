@@ -1,5 +1,5 @@
 {
-  "name": "local-ai-token-usage",
+  "name": "ai-token-usage-tracker",
   "displayName": "AI Token Usage — Local Claude, Codex & Gemini Tracker",
   "description": "100% local, zero-network, privacy-first tracker for daily, weekly, and monthly AI token usage across Claude Code, OpenAI Codex CLI, Gemini CLI, and custom tools—with built-in project architecture attribution.",
   "version": "1.0.0",
