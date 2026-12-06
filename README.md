@@ -2,6 +2,8 @@
 
 100% local, zero-network, privacy-first VS Code extension that tracks daily, weekly, and monthly AI token usage across **Claude Code**, **OpenAI Codex CLI**, **Gemini CLI**, and custom local AI tools—paired with a built-in local project reverse-engineering engine that maps token consumption onto your codebase's module dependency graph.
 
+![AI Token Usage — Usage & Architecture Dashboard](media/dashboard-preview.png)
+
 ## Highlights
 
 - **100% Offline & Privacy-First**: Zero runtime dependencies, zero telemetry, and strict Webview CSP (`default-src 'none'`). Reads only numeric token counts, timestamps, and file path mentions from local JSONL logs—prompt and code contents are never stored.
