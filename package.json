@@ -1,8 +1,8 @@
 {
   "name": "ai-token-pulse",
   "displayName": "AI Token Usage — Local Claude, Codex & Gemini Tracker",
-  "description": "100% local, zero-network, privacy-first tracker for daily, weekly, and monthly AI token usage across Claude Code, OpenAI Codex CLI, Gemini CLI, and custom tools—with built-in project architecture attribution.",
-  "version": "1.0.1",
+  "description": "100% local, zero-network tracker for Codex CLI & Claude Code 5h / 7-day rate limits, Gemini CLI token usage, interactive monthly history calendar, and layered codebase module attribution.",
+  "version": "1.1.0",
   "publisher": "bensmida",
   "license": "MIT",
   "repository": {
@@ -20,14 +20,14 @@
   ],
   "keywords": [
     "ai token usage",
-    "token counter",
-    "claude code",
+    "rate limit",
     "codex",
+    "claude code",
     "gemini",
+    "5 hour limit",
+    "token counter",
     "architecture graph",
-    "reverse engineering",
     "local",
-    "offline",
     "privacy"
   ],
   "activationEvents": [
@@ -64,21 +64,31 @@
     "commands": [
       {
         "command": "ai-token-usage.refresh",
-        "title": "AI Token Usage: Refresh Usage & Architecture",
+        "title": "AI Token Usage: Refresh Usage & Limits",
         "icon": "$(refresh)"
       },
       {
         "command": "ai-token-usage.openDashboard",
         "title": "AI Token Usage: Open Dashboard",
         "icon": "$(pulse)"
+      },
+      {
+        "command": "ai-token-usage.setGoal",
+        "title": "AI Token Usage: Set Daily Token Goal",
+        "icon": "$(target)"
       }
     ],
     "menus": {
       "view/title": [
         {
+          "command": "ai-token-usage.setGoal",
+          "when": "view == ai-token-usage.dashboard",
+          "group": "navigation@1"
+        },
+        {
           "command": "ai-token-usage.refresh",
           "when": "view == ai-token-usage.dashboard",
-          "group": "navigation"
+          "group": "navigation@2"
         }
       ]
     },
@@ -87,9 +97,36 @@
       "properties": {
         "aiTokenUsage.dailyGoal": {
           "type": "number",
-          "default": 150000,
-          "minimum": 1000,
-          "description": "Daily token target for progress bar and motivational feedback."
+          "default": 0,
+          "minimum": 0,
+          "description": "Daily token goal. Set to 0 (default) to automatically adapt to your usage over the last 30 days, or enter a custom target (e.g. 2000000)."
+        },
+        "aiTokenUsage.statusBarMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "fiveHour",
+            "today"
+          ],
+          "enumDescriptions": [
+            "Compact 5-hour and 7-day limit percentages (e.g. 5h 42% · 7d 18%), falling back to today's tokens.",
+            "Ultra-compact 5-hour limit percentage only (e.g. 5h 42%).",
+            "Today's compact token total only (e.g. 1.2M)."
+          ],
+          "default": "auto",
+          "description": "Controls what appears in the compact bottom-right status bar widget."
+        },
+        "aiTokenUsage.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 0,
+          "description": "Seconds between lightweight incremental log checks while VS Code is focused (0 to disable periodic checks)."
+        },
+        "aiTokenUsage.claudeFiveHourTokenLimit": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Optional 5-hour Claude Code token cap. Leave 0 to estimate percentage against your busiest 5-hour block."
         }
       }
     }
